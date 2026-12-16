@@ -79,6 +79,16 @@ I enjoy experimenting with intelligent systems, developing practical software, a
 
 ## `github_stats`
 
+| | |
+| :---: | :---: |
+| ![GitHub Stats](./assets/github-stats.svg?v=2) | ![Top Languages](./assets/github-langs.svg?v=2) |
+
+---
+
 <div align="center">
 
-<img width="49%" src="./assets/github-stats.svg?v=2" alt="GitHub Stats
+### `while(alive) { keep_building(); }`
+
+**Thanks for visiting!**
+
+</div>
