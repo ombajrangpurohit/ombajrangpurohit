@@ -81,17 +81,4 @@ I enjoy experimenting with intelligent systems, developing practical software, a
 
 <div align="center">
 
-<img width="49%" src="./assets/github-stats.svg" alt="GitHub Stats" />
-<img width="49%" src="./assets/github-langs.svg" alt="Top Languages" />
-
-</div>
-
----
-
-<div align="center">
-
-### `while(alive) { keep_building(); }`
-
-**Thanks for visiting!**
-
-</div>
+<img width="49%" src="./assets/github-stats.svg?v=2" alt="GitHub Stats
