@@ -81,7 +81,7 @@ I enjoy experimenting with intelligent systems, developing practical software, a
 
 | | |
 | :---: | :---: |
-| ![GitHub Stats](./assets/github-stats.svg?v=2) | ![Top Languages](./assets/github-langs.svg?v=2) |
+| ![GitHub Stats](https://raw.githubusercontent.com/ombajrangpurohit/ombajrangpurohit/main/assets/github-stats.svg) | ![Top Languages](https://raw.githubusercontent.com/ombajrangpurohit/ombajrangpurohit/main/assets/github-langs.svg) |
 
 ---
 
