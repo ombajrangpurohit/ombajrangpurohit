@@ -26,7 +26,7 @@ I enjoy experimenting with intelligent systems, developing practical software, a
 
 - 🔭 Currently exploring Machine Learning & Deep Learning
 - 👁️ Interested in Computer Vision and intelligent automation
-- 🐧 Daily driving Fedora Linux with a customized desktop environment
+- 🐧 Daily driving Arch Linux with a customized desktop environment
 - ⚙️ Building experimental tools and open-source projects
 - 🎯 Working towards becoming a Machine Learning Engineer
 
@@ -62,7 +62,7 @@ I enjoy experimenting with intelligent systems, developing practical software, a
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Fedora](https://img.shields.io/badge/Fedora-51A2DA?style=flat-square&logo=fedora&logoColor=white)
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=flat-square&logo=arch-linux&logoColor=white)
 
 ---
 
@@ -81,11 +81,8 @@ I enjoy experimenting with intelligent systems, developing practical software, a
 
 <div align="center">
 
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=ombajrangpurohit&show_icons=true&theme=github_dark&hide_border=true&include_all_commits=true" />
-
-<img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=ombajrangpurohit&theme=github-dark-blue&hide_border=true" />
-
-<img width="45%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ombajrangpurohit&layout=compact&theme=github_dark&hide_border=true" />
+<img width="49%" src="./assets/github-stats.svg" alt="GitHub Stats" />
+<img width="49%" src="./assets/github-langs.svg" alt="Top Languages" />
 
 </div>
 
