@@ -14,6 +14,12 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/OmBajrangPurohit)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/black_phoenix1280)
 
+<br/>
+
+![Followers](https://img.shields.io/github/followers/ombajrangpurohit?style=flat-square&logo=github&label=Followers&color=1f6feb)
+![Stars](https://img.shields.io/github/stars/ombajrangpurohit?style=flat-square&logo=github&label=Total%20Stars&color=238636)
+![Repos](https://img.shields.io/badge/Public%20Repos-Active-8957e5?style=flat-square&logo=github)
+
 </div>
 
 ---
@@ -68,20 +74,12 @@ I enjoy experimenting with intelligent systems, developing practical software, a
 
 ## `projects`
 
-| Project | Description |
-|:--|:--|
-| **ThreatLens** | AI-powered network threat detection using LSTM-VAE and Random Forest. |
-| **GestureVision** | Hand gesture-based desktop control using OpenCV and hand landmarks. |
-| **Smart Attendance** | Face recognition-based attendance management system. |
-| **Cat Shell** | Experimental Linux desktop shell using Quickshell and QML. |
-
----
-
-## `github_stats`
-
-| | |
-| :---: | :---: |
-| ![GitHub Stats](https://raw.githubusercontent.com/ombajrangpurohit/ombajrangpurohit/main/assets/github-stats.svg) | ![Top Languages](https://raw.githubusercontent.com/ombajrangpurohit/ombajrangpurohit/main/assets/github-langs.svg) |
+| Project | Stack | Description |
+|:--|:--|:--|
+| **[ThreatLens](https://github.com/ombajrangpurohit)** | `Python` `PyTorch` `Scikit-learn` | AI-powered network threat detection using LSTM-VAE and Random Forest. |
+| **[GestureVision](https://github.com/ombajrangpurohit)** | `Python` `OpenCV` `MediaPipe` | Hand gesture-based desktop control using OpenCV and hand landmarks. |
+| **[Smart Attendance](https://github.com/ombajrangpurohit)** | `Python` `OpenCV` `Flask` `MySQL` | Face recognition-based attendance management system with blink anti-spoofing. |
+| **[Cat Shell](https://github.com/ombajrangpurohit)** | `Quickshell` `QML` `Linux` | Experimental Linux desktop shell built for Wayland/Hyprland. |
 
 ---
 
