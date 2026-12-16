@@ -1,0 +1,132 @@
+name: Update GitHub Stats SVGs
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # Daily at 02:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate SVGs from GitHub API
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ombajrangpurohit
+        run: |
+          mkdir -p assets
+          python3 - <<'EOF'
+          import html, json, os, urllib.request
+
+          user = os.environ["GH_USER"]
+          token = os.environ["GH_TOKEN"]
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Content-Type": "application/json",
+              "User-Agent": "stats-svg-bot",
+          }
+
+          query = """
+          query($login: String!) {
+            user(login: $login) {
+              contributionsCollection {
+                totalCommitContributions
+                restrictedContributionsCount
+                totalPullRequestContributions
+                totalIssueContributions
+              }
+              repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
+                nodes {
+                  stargazerCount
+                  languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+                    edges {
+                      size
+                      node { name color }
+                    }
+                  }
+                }
+              }
+            }
+          }
+          """
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=json.dumps({"query": query, "variables": {"login": user}}).encode(),
+              headers=headers,
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              data = json.loads(resp.read().decode())["data"]["user"]
+
+          cc = data["contributionsCollection"]
+          commits = cc["totalCommitContributions"] + cc["restrictedContributionsCount"]
+          prs = cc["totalPullRequestContributions"]
+          issues = cc["totalIssueContributions"]
+          repos = data["repositories"]["nodes"]
+          stars = sum(r["stargazerCount"] for r in repos)
+
+          stats_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="460" height="185" viewBox="0 0 460 185">
+            <rect width="460" height="185" rx="10" fill="#0d1117" stroke="#30363d"/>
+            <text x="24" y="38" fill="#58a6ff" font-family="Segoe UI,Ubuntu,sans-serif" font-size="18" font-weight="700">{html.escape(user)}'s GitHub Stats</text>
+            <text x="24" y="76" fill="#c9d1d9" font-family="Segoe UI,Ubuntu,sans-serif" font-size="15">⭐ Total Stars: <tspan font-weight="700" fill="#f0f6fc">{stars}</tspan></text>
+            <text x="24" y="104" fill="#c9d1d9" font-family="Segoe UI,Ubuntu,sans-serif" font-size="15">📦 Total Commits (Recent Year): <tspan font-weight="700" fill="#f0f6fc">{commits}</tspan></text>
+            <text x="24" y="132" fill="#c9d1d9" font-family="Segoe UI,Ubuntu,sans-serif" font-size="15">🔀 Pull Requests: <tspan font-weight="700" fill="#f0f6fc">{prs}</tspan></text>
+            <text x="24" y="160" fill="#c9d1d9" font-family="Segoe UI,Ubuntu,sans-serif" font-size="15">🐛 Issues: <tspan font-weight="700" fill="#f0f6fc">{issues}</tspan></text>
+          </svg>"""
+          open("assets/github-stats.svg", "w").write(stats_svg)
+
+          totals = {}
+          colors = {}
+          for r in repos:
+              for edge in r["languages"]["edges"]:
+                  name = edge["node"]["name"]
+                  totals[name] = totals.get(name, 0) + edge["size"]
+                  colors[name] = edge["node"]["color"] or "#58a6ff"
+
+          top = sorted(totals.items(), key=lambda x: x[1], reverse=True)[:5]
+          total_bytes = sum(v for _, v in top) or 1
+
+          bar_x = 24
+          bar_y = 62
+          bar_w = 412
+          bars = []
+          cursor = bar_x
+          for name, size in top:
+              w = max(4, round(bar_w * (size / total_bytes)))
+              bars.append(f'<rect x="{cursor}" y="{bar_y}" width="{w}" height="10" rx="2" fill="{colors[name]}"/>')
+              cursor += w
+
+          rows = []
+          for idx, (name, size) in enumerate(top):
+              pct = size * 100.0 / total_bytes
+              col_x = 24 if idx % 2 == 0 else 235
+              row_y = 104 + (idx // 2) * 28
+              rows.append(
+                  f'<circle cx="{col_x + 6}" cy="{row_y - 5}" r="5" fill="{colors[name]}"/>'
+                  f'<text x="{col_x + 18}" y="{row_y}" fill="#c9d1d9" font-family="Segoe UI,Ubuntu,sans-serif" font-size="14">{html.escape(name)} {pct:.1f}%</text>'
+              )
+
+          langs_svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="460" height="185" viewBox="0 0 460 185">
+            <rect width="460" height="185" rx="10" fill="#0d1117" stroke="#30363d"/>
+            <text x="24" y="38" fill="#58a6ff" font-family="Segoe UI,Ubuntu,sans-serif" font-size="18" font-weight="700">Most Used Languages</text>
+            {''.join(bars)}
+            {''.join(rows)}
+          </svg>"""
+          open("assets/github-langs.svg", "w").write(langs_svg)
+          EOF
+
+      - name: Commit updated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/github-stats.svg assets/github-langs.svg
+          git diff --staged --quiet || git commit -m "chore: update GitHub stats SVGs"
+          git push
